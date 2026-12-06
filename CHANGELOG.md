@@ -7,6 +7,28 @@ Versionierung an [Semantic Versioning].
 [Keep a Changelog]: https://keepachangelog.com/de/1.1.0/
 [Semantic Versioning]: https://semver.org/lang/de/
 
+## [Unreleased]
+
+### Bug Fixes
+
+- **install:** Fail on errors and detect non-link addon folders (#14) ([1152432](https://github.com/pinged-eu/EmoteRing/commit/115243231974c1a0e8d574a0c3ec5ebb8e0d80ad))
+
+### Build System
+
+- **toc:** Update TOC for Patch v12.1.7 ([9d4c6ad](https://github.com/pinged-eu/EmoteRing/commit/9d4c6ad1b56dfe9395d1e1d9633c41960fa532ed))
+
+- Add powershell script to link addon to WoW flavors ([20f0a85](https://github.com/pinged-eu/EmoteRing/commit/20f0a85a0b15e13cd759dbb507103376a9f5e01e))
+
+- **repo:** Update repo config ([cc1d09a](https://github.com/pinged-eu/EmoteRing/commit/cc1d09abb8b5c537e7a4989dcebd72a9745c6cd8))
+
+### Other
+
+- 🔨 prepare next release ([548b6ea](https://github.com/pinged-eu/EmoteRing/commit/548b6eaae588fc8dfebeaad83304338a75de69ae))
+
+### Documentation
+
+- **install:** Document usage and parameters in script header (#15) ([54cb852](https://github.com/pinged-eu/EmoteRing/commit/54cb852b28939c80a4d5e761b76ecab40112abce))
+
 ## [0.5.0] - 2026-10-04
 
 ### Features
