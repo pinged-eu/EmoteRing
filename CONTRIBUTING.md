@@ -29,7 +29,22 @@ Beispielpfade für dieses Szenario:
 - Repo-Checkout: `C:\Devels\EmoteRing`
 - WoW-Installation: `C:\BNetGames\WoW\_retail_`
 
-### Variante 1: PowerShell (empfohlen)
+### Variante 0: Skript `install.develop.ps1` (empfohlen)
+
+Verlinkt das Repo in alle vorhandenen WoW-Flavor-Ordner (`_retail_`, `_classic_`, …):
+
+```powershell
+.\install.develop.ps1 -wowDirectory "C:\BNetGames\World of Warcraft"
+```
+
+- Standard-Linktyp ist `Junction` (keine Admin-Rechte nötig). `-linkType SymbolicLink`
+  braucht Admin-Rechte oder den Entwicklermodus.
+- Bereits vorhandene Links auf dieses Repo bleiben unverändert.
+- Existiert `...\AddOns\EmoteRing` schon als normaler Ordner oder als Link auf ein
+  anderes Ziel, gibt das Skript eine Warnung aus und endet mit Exit-Code 1.
+  Den Ordner dann (wie unten beschrieben) entfernen und das Skript neu starten.
+
+### Variante 1: PowerShell
 
 PowerShell als **Administrator** öffnen (oder
 [Entwicklermodus](#hinweis-entwicklermodus-ohne-admin-rechte) aktivieren,

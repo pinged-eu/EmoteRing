@@ -1,5 +1,8 @@
 #!/usr/bin/env pwsh
 # This script installs the addon in development mode. Use -Information or -Verbose for logging.
+# Usage: .\install.develop.ps1 [-wowDirectory "D:\Games\World of Warcraft"] [-linkType Junction]
+# -wowDirectory: your WoW install folder (the default is only the author's path).
+# -linkType: Junction (default, no administrator needed) or SymbolicLink (needs administrator).
 param(
   [string]$wowDirectory = "C:\BNetGames\World of Warcraft",
   [string]$linkType="Junction" # can be SymbolicLink or Junction
