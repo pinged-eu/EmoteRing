@@ -15,6 +15,7 @@ per file) and exercise it via the `/ering` slash commands. The GitLab CI
 `ds_2/ci-templates`; there is nothing to run locally for it.
 
 When changing Lua files, at minimum sanity-check syntax, e.g.:
+
 ```powershell
 lua -p Core.lua Data.lua Ring.lua Minimap.lua Options.lua
 ```
@@ -23,6 +24,7 @@ lua -p Core.lua Data.lua Ring.lua Minimap.lua Options.lua
 
 `EmoteRing.toc` loads files in this fixed order — respect it when adding
 globals/functions that another file depends on:
+
 1. `Data.lua` – locale tables (`Addon.L`), the emote `catalog`/`catalogByID`,
    and `Addon.defaults` (default layouts/settings).
 2. `Core.lua` – SavedVariables DB init/migration, the secure binding button,

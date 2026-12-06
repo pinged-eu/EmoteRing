@@ -7,15 +7,15 @@ SPDX-PackageSupplier = "ChromieDE"
 [[annotations]]
 path = [
 	"Data.lua",
-    "Core.lua",
-    "Bindings.xml",
-    "Minimap.lua",
-    "Options.lua",
-    "Ring.lua",
-    "Media/**",
-    "EmoteRing*.toc",
-    "LICENSE.txt",
-    "README.txt",
+  "Core.lua",
+  "Bindings.xml",
+  "Minimap.lua",
+  "Options.lua",
+  "Ring.lua",
+  "Media/**",
+  "EmoteRing*.toc",
+  "LICENSE.txt",
+  "README.txt",
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "ChromieDE"
@@ -25,19 +25,21 @@ SPDX-License-Identifier = "MIT"
 [[annotations]]
 path = [
 	"renovate.json",
-    ".github/**",
-    ".updatePreRelease.ps1",
-    ".editorconfig",
-    ".gitignore",
-    ".gitattributes",
-    ".pkgmeta",
-    ".semver-version",
-    "CONTRIBUTING.md",
-    "curseforge-origin.md",
-    "REUSE.toml",
-    "CHANGELOG.md",
-    ".changelogs/**",
-    "cliff.toml",
+  "install.develop.ps1",
+  ".pre-commit-check-config.yaml",
+  ".github/**",
+  ".updatePreRelease.ps1",
+  ".editorconfig",
+  ".gitignore",
+  ".gitattributes",
+  ".pkgmeta",
+  ".semver-version",
+  "CONTRIBUTING.md",
+  "curseforge-origin.md",
+  "REUSE.toml",
+  "CHANGELOG.md",
+  ".changelogs/**",
+  "cliff.toml",
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "Lexxy, Dirk Strauss"

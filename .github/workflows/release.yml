@@ -4,7 +4,7 @@ name: Package and release
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
 
 # Needed so the packager can create a GitHub release.
 permissions:
