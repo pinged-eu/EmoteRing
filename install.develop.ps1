@@ -2,7 +2,7 @@
 # This script installs the addon in development mode. Use -Information or -Verbose for logging.
 param(
   [string]$wowDirectory = "C:\BNetGames\World of Warcraft",
-  [string]$linkType="SymbolicLink" # can be SymbolicLink or Junction
+  [string]$linkType="Junction" # can be SymbolicLink or Junction
 )
 
 # create method Test-IsAdmin; returns boolean
@@ -20,38 +20,47 @@ if ($PSScriptRoot) {
   $myAddonDir = Get-Location
 }
 
-# check if directory exists
 if (!(Test-Path "$wowDirectory"))
 {
   Write-Error "WoW Directory $wowDirectory does not exist!"
-} else
+  exit 1
+}
+
+# junctions do not need administrator privileges
+if ($linkType -eq "SymbolicLink" -and -not (Test-IsAdmin))
 {
-  $flavors = @("_retail_", "_classic_", "_classic_era_", "_ptr_", "_classic_beta_", "_beta_", "_anniversary_", "_forever_")
-  foreach ($flavor in $flavors)
+  Write-Error "You need administrator privileges to create symbolic links!"
+  exit 1
+}
+
+$failed = $false
+$flavors = @("_retail_", "_classic_", "_classic_era_", "_ptr_", "_classic_beta_", "_beta_", "_anniversary_", "_forever_")
+foreach ($flavor in $flavors)
+{
+  # check if flavor directory exists
+  if (!(Test-Path "$wowDirectory\$flavor"))
   {
-    # check if flavor directory exists
-    if (!(Test-Path "$wowDirectory\$flavor"))
-    {
-      Write-Host "WoW Directory $wowDirectory with $flavor flavor does not exist!"
-      continue
-    }
-    $addonDir = "$wowDirectory\$flavor\Interface\AddOns\EmoteRing"
-    if (Test-Path $addonDir)
+    Write-Host "WoW Directory $wowDirectory with $flavor flavor does not exist!"
+    continue
+  }
+  $addonDir = "$wowDirectory\$flavor\Interface\AddOns\EmoteRing"
+  $existing = Get-Item $addonDir -Force -ErrorAction SilentlyContinue
+  if ($existing)
+  {
+    # a plain folder (e.g. a release copy) would be loaded instead of this working tree
+    if ($existing.LinkType -and ($existing.Target -contains $myAddonDir.ToString()))
     {
       Write-Host "EmoteRing addon link already exists in $addonDir"
     } else
     {
-      # check if user has administrator privileges
-      if (-not (Test-IsAdmin))
-      {
-        Write-Error "You need administrator privileges to create symbolic links!"
-      } else
-      {
-        # create link
-        Write-Verbose "Creating link of type $linkType for EmoteRing addon..."
-        New-Item -ItemType $linkType -Path "$wowDirectory\$flavor\Interface\AddOns\EmoteRing" -Target $myAddonDir
-        Write-Host "Link in $flavor created successfully!"
-      }
+      Write-Warning "$addonDir exists but is not a link to $myAddonDir - remove it and run again."
+      $failed = $true
     }
+    continue
   }
+  # create link
+  Write-Verbose "Creating link of type $linkType for EmoteRing addon..."
+  New-Item -ItemType $linkType -Path $addonDir -Target $myAddonDir | Out-Null
+  Write-Host "Link in $flavor created successfully!"
 }
+if ($failed) { exit 1 }
