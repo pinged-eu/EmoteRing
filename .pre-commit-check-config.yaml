@@ -1,0 +1,8 @@
+loadconfigsfrom: []
+formatters:
+  - id: shell-fmt
+  - id: reuse-dl-d
+  - id: prettier-fmt-d
+validators:
+  - id: reuse-d
+  - id: prettier-d

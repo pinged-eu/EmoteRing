@@ -23,4 +23,3 @@
 ### Removed
 
 - Remove GitLab CI artifacts, GitHub is primary
-

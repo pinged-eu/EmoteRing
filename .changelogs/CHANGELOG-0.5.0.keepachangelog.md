@@ -9,4 +9,3 @@
 - 🔨 prepare next release
 - Merge branch 'midnight' into develop
 - Stamp release tag into Addon.version (#10)
-
