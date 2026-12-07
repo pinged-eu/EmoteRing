@@ -228,7 +228,7 @@ function Addon:CreateSecureBindingButton()
             local mouseoverName = UnitName("mouseover")
             local currentGUID = UnitGUID("target")
             if not IsSecret(mouseoverGUID) and not IsSecret(mouseoverName)
-                and mouseoverGUID ~= currentGUID then
+                and (IsSecret(currentGUID) or mouseoverGUID ~= currentGUID) then
                 self.pendingMouseoverGUID = mouseoverGUID
                 self.pendingMouseoverName = mouseoverName
                 self.pendingHadTarget = UnitExists("target") and true or false
