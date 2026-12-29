@@ -94,7 +94,7 @@ Befehle
 
 Umfang dieser Version
 ---------------------
-- World of Warcraft Retail, Interface 120100/120105
+- World of Warcraft Retail, Interface 120100/120105/120200
 - Experimentelle Unterstützung für Classic-Varianten (TBC, Wrath, Mists) und
   WoW Forever (Client 1.60.1, Interface 16001) über zusätzliche TOC-Dateien
   (siehe Abschnitt "Multi-TOC" oben)
